@@ -1,15 +1,16 @@
 import { useState } from "react"
 
 function Random(){
-    var [Random,setumber] = useState(0)
-    function number(){
-        var equal = Math.floor(Math.random()*10) +1
+    var [number,setumber] = useState(null)
+    function generatenumber(){
+        var equal = Math.floor(Math.random()*100) +1
         setumber(equal)
     }
     return(
-        <div>
-            <h1>{Random}</h1>
-            <button onClick={number}>Random Number</button>
+        <div style={{textAlign:"center"}}>
+            <h1>Generate the number 1-100</h1>
+            <h1>{number === null?"NO number added yet" : number}</h1>
+            <button onClick={generatenumber}>Random Number</button>
         </div>
     )
 }
